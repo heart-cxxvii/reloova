@@ -17,7 +17,7 @@ export const articles = Object.entries(modules)
     ...article.frontmatter,
     Content: article.Content,
   }))
-  .sort((a, b) => a.date.localeCompare(b.date));
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 export const articleDateFormat = new Intl.DateTimeFormat("ja-JP", {
   dateStyle: "long",
