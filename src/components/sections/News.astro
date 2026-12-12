@@ -3,19 +3,22 @@ import ArticleList from "../ArticleList.astro";
 import { articles } from "../../content/articles";
 ---
 
-<section id="news" class="container news" aria-labelledby="about-news-title">
-  <header class="news-header">
-    <h2 id="about-news-title">お知らせ</h2>
-    <a class="text-link" href="/articles/">
-      記事一覧へ <span aria-hidden="true">↗</span>
-    </a>
-  </header>
-  <ArticleList entries={articles.slice(0, 2)} />
+<section id="news" class="news" aria-labelledby="about-news-title">
+  <div class="container">
+    <header class="news-header">
+      <h2 id="about-news-title">お知らせ</h2>
+      <a class="text-link" href="/articles/">
+        記事一覧へ <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <ArticleList entries={articles.slice(0, 2)} />
+  </div>
 </section>
 
 <style>
   .news {
-    padding-bottom: clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(3rem, 7vw, 5rem);
+    background: var(--card);
   }
   .news-header {
     display: flex;
