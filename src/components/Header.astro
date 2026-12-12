@@ -13,7 +13,7 @@
       />
     </a>
     <nav class="global-nav" aria-label="メインナビゲーション">
-      <a href="/#problem">About</a>
+      <a href="/#top">Home</a>
       <a
         href="/motion-lab/"
         aria-current={
@@ -21,6 +21,12 @@
         }
       >
         Demo
+      </a>
+      <a
+        href="/articles/"
+        aria-current={Astro.url.pathname === "/articles/" ? "page" : undefined}
+      >
+        記事
       </a>
       <a class="nav-contact" href="/#contact">
         Contact <span aria-hidden="true">↗</span>

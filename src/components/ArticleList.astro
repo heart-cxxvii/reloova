@@ -1,0 +1,94 @@
+---
+import { articleDateFormat, type articles } from "../content/articles";
+
+interface Props {
+  entries: typeof articles;
+  showDescriptions?: boolean;
+}
+
+const { entries, showDescriptions = false } = Astro.props;
+---
+
+<ul class="article-list">
+  {entries.map(({ slug, title, description, date }) => (
+    <li>
+      <a href={`/articles/${slug}/`}>
+        <time datetime={date}>{articleDateFormat.format(new Date(date))}</time>
+        <div>
+          <span class="article-title">{title}</span>
+          {showDescriptions && <p class="article-description">{description}</p>}
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .article-list {
+    display: grid;
+    gap: 0.875rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 1rem clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    color: var(--text);
+  }
+
+  a:is(:hover, :focus-visible) {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  }
+
+  time {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .article-title {
+    display: block;
+    font-size: clamp(1.0625rem, 2.25vw, 1.3125rem);
+    font-weight: 600;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  a:is(:hover, :focus-visible) .article-title {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .article-description {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 40rem) {
+    li > a {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    li > a {
+      transition:
+        border-color 180ms ease-out,
+        translate 180ms ease-out;
+    }
+
+    li > a:hover {
+      translate: 0 -0.2rem;
+    }
+  }
+</style>

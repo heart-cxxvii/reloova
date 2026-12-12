@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ArticleList from "../../components/ArticleList.astro";
+import { articles } from "../../content/articles";
+---
+
+<BaseLayout
+  title="記事｜RELOOVA"
+  description="RELOOVAからのお知らせや活動に関する記事を掲載しています。"
+>
+  <Header />
+  <main id="main" class="container section article-page">
+    <h1>記事</h1>
+    <ArticleList entries={articles} showDescriptions />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  main {
+    max-width: 52rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.35;
+  }
+</style>
