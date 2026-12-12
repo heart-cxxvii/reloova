@@ -419,7 +419,7 @@ h3 {
   font-size: 13px;
 }
 .contact-section {
-  background: var(--background);
+  background: var(--card);
 }
 .contact-inner {
   display: grid;
