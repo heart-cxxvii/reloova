@@ -31,6 +31,23 @@ body {
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;
 }
+@media (prefers-reduced-motion: no-preference) {
+  #main:not(:has(> section:target)),
+  #main > section:target {
+    animation: content-enter 360ms ease-out;
+  }
+
+  @keyframes content-enter {
+    from {
+      opacity: 0.45;
+      translate: 0 0.5rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
 * {
   box-sizing: border-box;
 }
