@@ -1,7 +1,6 @@
 ---
 title: 千葉市の推薦でJAPAN STARTUP SELECTIONに採択されました
 date: "2026-11-10"
-dateLabel: 公式発表日
 description: RELOOVAは千葉市の推薦を受け、第13回JAPAN STARTUP SELECTIONの参加スタートアップに選ばれました。
 ---
 

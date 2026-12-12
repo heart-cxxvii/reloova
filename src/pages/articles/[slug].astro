@@ -15,7 +15,7 @@ export function getStaticPaths() {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { article } = Astro.props;
-const { title, description, date, dateLabel, Content } = article;
+const { title, description, date, Content } = article;
 ---
 
 <BaseLayout title={`${title}｜RELOOVA`} description={description}>
@@ -27,7 +27,6 @@ const { title, description, date, dateLabel, Content } = article;
     <article>
       <header>
         <p class="article-date">
-          {dateLabel}
           <time datetime={date}>
             {articleDateFormat.format(new Date(date))}
           </time>

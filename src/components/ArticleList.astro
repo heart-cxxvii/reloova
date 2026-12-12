@@ -10,11 +10,10 @@ const { entries, showDescriptions = false } = Astro.props;
 ---
 
 <ul class="article-list">
-  {entries.map(({ slug, title, description, date, dateLabel }) => (
+  {entries.map(({ slug, title, description, date }) => (
     <li>
       <a href={`/articles/${slug}/`}>
         <p class="article-date">
-          {dateLabel}{" "}
           <time datetime={date}>
             {articleDateFormat.format(new Date(date))}
           </time>

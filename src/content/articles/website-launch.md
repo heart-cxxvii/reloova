@@ -1,8 +1,7 @@
 ---
 title: RELOOVAの設立と公式サイト公開のお知らせ
 date: "2026-09-29"
-dateLabel: 設立日
-description: RELOOVAを立ち上げ、取り組みや事業構想を紹介する公式サイトを公開しました。
+description: 公式サイトを公開しました。
 ---
 
 RELOOVA（リルーヴァ）の公式サイトを公開しました。

@@ -4,7 +4,6 @@ interface ArticleFrontmatter {
   title: string;
   description: string;
   date: string;
-  dateLabel: string;
 }
 
 const modules = import.meta.glob<MarkdownInstance<ArticleFrontmatter>>(
