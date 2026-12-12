@@ -34,7 +34,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   #main:not(:has(> section:target)),
   #main > section:target {
-    animation: content-enter 360ms ease-out;
+    animation: content-enter 700ms ease-out;
   }
 
   @keyframes content-enter {
