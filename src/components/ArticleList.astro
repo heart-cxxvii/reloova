@@ -14,13 +14,10 @@ const { entries, showDescriptions = false } = Astro.props;
     <li>
       <a href={`/articles/${slug}/`}>
         <time datetime={date}>{articleDateFormat.format(new Date(date))}</time>
-        <div class="article-copy">
+        <div>
           <span class="article-title">{title}</span>
           {showDescriptions && <p class="article-description">{description}</p>}
         </div>
-        <span class="article-arrow" aria-hidden="true">
-          ↗
-        </span>
       </a>
     </li>
   ))}
@@ -37,10 +34,7 @@ const { entries, showDescriptions = false } = Astro.props;
 
   li > a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "date arrow"
-      "copy arrow";
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: 0.25rem 1rem;
     padding: 1rem clamp(1rem, 3vw, 1.5rem);
@@ -54,14 +48,9 @@ const { entries, showDescriptions = false } = Astro.props;
   }
 
   time {
-    grid-area: date;
     color: var(--muted);
     font-size: 0.8125rem;
     font-weight: 600;
-  }
-
-  .article-copy {
-    grid-area: copy;
   }
 
   .article-title {
@@ -85,26 +74,9 @@ const { entries, showDescriptions = false } = Astro.props;
     font-size: 0.9375rem;
   }
 
-  .article-arrow {
-    display: grid;
-    grid-area: arrow;
-    width: 2rem;
-    height: 2rem;
-    place-items: center;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    color: var(--accent);
-    font-size: 1rem;
-  }
-
-  a:is(:hover, :focus-visible) .article-arrow {
-    border-color: var(--accent);
-  }
-
   @media (min-width: 40rem) {
     li > a {
-      grid-template-columns: 7rem minmax(0, 1fr) auto;
-      grid-template-areas: "date copy arrow";
+      grid-template-columns: 7rem minmax(0, 1fr);
     }
   }
 

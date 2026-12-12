@@ -31,6 +31,15 @@ body {
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;
 }
+body:has(> .article-page) {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+.article-page {
+  flex: 1;
+}
 @media (prefers-reduced-motion: no-preference) {
   #main:not(:has(> section:target)),
   #main > section:target {
