@@ -1,0 +1,70 @@
+---
+import { articleDateFormat, type articles } from "../content/articles";
+
+interface Props {
+  entries: typeof articles;
+  showDescriptions?: boolean;
+}
+
+const { entries, showDescriptions = false } = Astro.props;
+---
+
+<ul class="article-list">
+  {entries.map(({ slug, title, description, date, dateLabel }) => (
+    <li>
+      <a href={`/articles/${slug}/`}>
+        <p class="article-date">
+          {dateLabel}{" "}
+          <time datetime={date}>
+            {articleDateFormat.format(new Date(date))}
+          </time>
+        </p>
+        <span class="article-title">{title}</span>
+        {showDescriptions && <p class="article-description">{description}</p>}
+        <span class="article-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .article-list {
+    margin-top: 2rem;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+  li > a {
+    position: relative;
+    display: block;
+    padding: 1.5rem 2rem 1.5rem 0;
+  }
+  .article-title {
+    display: block;
+    font-weight: 500;
+    margin-block: 0.25rem 0.5rem;
+    color: var(--text);
+    font-size: clamp(1.25rem, 3vw, 1.625rem);
+  }
+  a:hover .article-title {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .article-date,
+  .article-description {
+    color: var(--muted);
+  }
+  .article-date {
+    font-size: 0.875rem;
+  }
+  .article-arrow {
+    position: absolute;
+    inset: 1.5rem 0 auto auto;
+  }
+</style>

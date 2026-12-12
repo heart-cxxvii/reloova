@@ -1,3 +1,8 @@
+---
+import ArticleList from "../ArticleList.astro";
+import { articles } from "../../content/articles";
+---
+
 <section
   id="problem"
   class="section problem-section"
@@ -50,5 +55,27 @@
         </dl>
       </article>
     </div>
+    <section class="about-news" aria-labelledby="about-news-title">
+      <div class="about-news-header">
+        <h3 id="about-news-title">お知らせ</h3>
+        <a class="text-link" href="/articles/">
+          記事一覧へ <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <ArticleList entries={articles.slice(-2)} />
+    </section>
   </div>
 </section>
+
+<style>
+  .about-news {
+    margin-top: clamp(3rem, 8vw, 5rem);
+  }
+  .about-news-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+</style>

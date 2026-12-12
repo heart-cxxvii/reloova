@@ -2,7 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import { articleDateFormat, articles } from "../../content/articles";
+import ArticleList from "../../components/ArticleList.astro";
+import { articles } from "../../content/articles";
 ---
 
 <BaseLayout
@@ -12,25 +13,7 @@ import { articleDateFormat, articles } from "../../content/articles";
   <Header />
   <main id="main" class="container section">
     <h1>記事</h1>
-    <ul class="article-list">
-      {articles.map(({ slug, title, description, date, dateLabel }) => (
-        <li>
-          <a href={`/articles/${slug}/`}>
-            <p class="article-date">
-              {dateLabel}{" "}
-              <time datetime={date}>
-                {articleDateFormat.format(new Date(date))}
-              </time>
-            </p>
-            <h2>{title}</h2>
-            <p class="article-description">{description}</p>
-            <span class="article-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ArticleList entries={articles} showDescriptions />
   </main>
   <Footer />
 </BaseLayout>
@@ -42,40 +25,5 @@ import { articleDateFormat, articles } from "../../content/articles";
   h1 {
     font-size: clamp(2rem, 5vw, 3rem);
     line-height: 1.35;
-  }
-  .article-list {
-    margin-top: 2rem;
-    padding: 0;
-    border-top: 1px solid var(--line);
-    list-style: none;
-  }
-  li {
-    border-bottom: 1px solid var(--line);
-  }
-  li > a {
-    position: relative;
-    display: block;
-    padding: 1.5rem 2rem 1.5rem 0;
-  }
-  h2 {
-    margin-block: 0.25rem 0.5rem;
-    color: var(--text);
-    font-size: clamp(1.25rem, 3vw, 1.625rem);
-  }
-  a:hover h2 {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .article-date,
-  .article-description {
-    color: var(--muted);
-  }
-  .article-date {
-    font-size: 0.875rem;
-  }
-  .article-arrow {
-    position: absolute;
-    inset: 1.5rem 0 auto auto;
   }
 </style>
