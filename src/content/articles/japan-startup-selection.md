@@ -9,8 +9,6 @@ RELOOVAは、千葉市の推薦を受けて「JAPAN STARTUP SELECTION - the 13th
 
 JAPAN STARTUP SELECTIONは、全国の自治体が推薦するスタートアップと、事業会社や投資家をつなぐイベントです。今回は13自治体が推薦する35社が参加します。2027年2月1日（月）に、東京・五反田のCITY HALL & GALLERY GOTANDAで開催予定です。
 
-RELOOVAは、部活動や地域スポーツで生まれる運動データを研究や製品開発に活かし、得られた収益の一部をスポーツ現場に還元する仕組みを構想しています。
-
 ## 関連リンク
 
 - [JAPAN STARTUP SELECTION公式サイトのRELOOVA紹介ページ](https://jss.site/company/reloova)
