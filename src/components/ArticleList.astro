@@ -38,30 +38,19 @@ const { entries, showDescriptions = false } = Astro.props;
     list-style: none;
   }
 
-  li {
-    --card-surface: var(--card);
-    --card-edge: var(--line);
-  }
-
-  li:nth-child(even) {
-    --card-surface: oklch(97.5% 0.022 85);
-    --card-edge: oklch(93% 0.036 85);
-  }
-
   li > a {
     display: flex;
     height: 100%;
     flex-direction: column;
     gap: 0.625rem;
     padding: clamp(1.125rem, 3vw, 1.75rem);
-    border: 1px solid var(--card-edge);
+    border: 1px solid var(--line);
     border-radius: 1.5rem;
-    background: var(--card-surface);
     color: var(--text);
   }
 
   a:is(:hover, :focus-visible) {
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--card-edge));
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
   }
 
   .article-meta {
@@ -72,9 +61,6 @@ const { entries, showDescriptions = false } = Astro.props;
   }
 
   time {
-    padding: 0.25rem 0.75rem;
-    border-radius: 2rem;
-    background: var(--background);
     color: var(--muted);
     font-size: 0.8125rem;
     font-weight: 600;
@@ -106,27 +92,24 @@ const { entries, showDescriptions = false } = Astro.props;
     flex-shrink: 0;
     place-items: center;
     border-radius: 50%;
-    background: var(--background);
+    border: 1px solid var(--line);
     color: var(--accent);
     font-size: 1rem;
   }
 
   a:is(:hover, :focus-visible) .article-arrow {
-    background: var(--accent);
-    color: var(--background);
+    border-color: var(--accent);
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     li > a {
       transition:
         border-color 180ms ease-out,
-        translate 180ms ease-out,
-        box-shadow 180ms ease-out;
+        translate 180ms ease-out;
     }
 
     li > a:hover {
       translate: 0 -0.2rem;
-      box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--text) 7%, transparent);
     }
   }
 </style>
